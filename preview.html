@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPSY Productions — Preview</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+  <style>
+    .reveal{opacity:1!important;transform:none!important}
+    .cursor-glow{display:none}
+    html{scroll-behavior:auto}
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { siteData } from './src/data/siteData.js';
+siteData.brand.logo = './public/assets/ipsy-logo.png';
+
+const icon = (name, size=24) => {
+  const icons = {
+    arrow:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    play:'<path d="m9 7 8 5-8 5V7Z"/>',
+    wave:'<path d="M3 12h2l2-7 4 14 3-10 2 6 2-3h3"/>',
+    mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/>',
+    speaker:'<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="8" r="2"/><circle cx="12" cy="16" r="4"/>',
+    spark:'<path d="m12 3-1.4 4.1L6.5 8.5l4.1 1.4L12 14l1.4-4.1 4.1-1.4-4.1-1.4L12 3Z"/><path d="m5 14-.8 2.2L2 17l2.2.8L5 20l.8-2.2L8 17l-2.2-.8L5 14Z"/>',
+    layers:'<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.7 19.7 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.7 19.7 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
+    location:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    mixer:'<path d="M4 4v16M10 4v16M16 4v16M22 4v16"/><path d="M2 8h4M8 14h4M14 7h4M20 16h4"/>',
+    case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
+    studio:'<circle cx="12" cy="8" r="4"/><path d="M5 8a7 7 0 0 0 14 0M12 15v6M8 21h8"/>',
+    light:'<path d="M9 2h6l2 7-5 4-5-4 2-7Z"/><path d="M12 13v9M8 22h8"/>',
+    wall:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 4v14M12 4v14M17 4v14M2 9h20M2 14h20"/>',
+    headphones:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/>'
+  };
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.wave}</svg>`;
+};
+const heading=(eyebrow,title,copy='',align='left')=>`<div class="section-heading section-heading--${align} reveal is-visible"><div class="eyebrow"><span></span>${eyebrow}</div><h2>${title}</h2>${copy?`<p>${copy}</p>`:''}</div>`;
+const bars=(n, offset=0)=>Array.from({length:n},(_,i)=>`<i style="--h:${20+((i*17+offset*11)%65)}%"></i>`).join('');
+
+const app=document.querySelector('#app');
+app.innerHTML=`
+<header class="nav-shell nav-shell--scrolled">
+  <a class="nav-brand" href="#home"><img src="${siteData.brand.logo}" alt="IPSY Productions"><span><strong>${siteData.brand.shortName}</strong><small>Productions</small></span></a>
+  <nav class="nav-links">${siteData.navigation.map((x,i)=>`<a class="${i===0?'active':''}" href="${x.href}">${x.label}</a>`).join('')}</nav>
+  <a class="button button--small button--outline desktop-book" href="#contact">Request a quote ${icon('arrow',16)}</a>
+</header>
+<main>
+<section class="hero" id="home">
+  <canvas class="sound-canvas" aria-hidden="true"></canvas>
+  <div class="hero-orbit hero-orbit--one"></div><div class="hero-orbit hero-orbit--two"></div><div class="hero-noise"></div>
+  <div class="hero-content page-width">
+    <div class="hero-copy">
+      <div class="status-pill reveal is-visible"><span class="status-dot"></span> Now booking production dates</div>
+      <h1 class="reveal is-visible">Premium sound.<br><em>Powerful production.</em></h1>
+      <p class="hero-lead reveal is-visible">${siteData.brand.subheading}</p>
+      <div class="hero-actions reveal is-visible"><a class="button button--gold" href="#contact">Request a quote ${icon('arrow',18)}</a><a class="button button--ghost" href="#capabilities">Explore capabilities ${icon('play',18)}</a></div>
+      <div class="hero-mini-meta reveal is-visible"><span>Engineering</span><i></i><span>Rentals</span><i></i><span>Studio</span><i></i><span>Lighting</span><i></i><span>LED Walls</span></div>
+    </div>
+    <div class="hero-mark reveal is-visible"><div class="hero-mark__pulse hero-mark__pulse--one"></div><div class="hero-mark__pulse hero-mark__pulse--two"></div><div class="hero-mark__disc"><img src="${siteData.brand.logo}" alt="IPSY Productions logo"></div><div class="now-playing"><span class="mini-bars"><i></i><i></i><i></i><i></i></span><span><small>Now playing</small>${siteData.brand.tagline}</span></div></div>
+  </div>
+  <div class="genre-marquee"><div class="genre-marquee__track">${[...siteData.eventTypes,...siteData.eventTypes].map(x=>`<span><b>✦</b>${x}</span>`).join('')}</div></div>
+</section>
+<section class="stats-strip"><div class="page-width stats-grid">${siteData.stats.map(s=>`<div class="stat reveal is-visible"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}<div class="stat stat--signal reveal is-visible">${Array.from({length:14},()=>'<i></i>').join('')}</div></div></section>
+<section class="section section--light" id="services"><div class="page-width">${heading('Professional production services','Audio, lighting, and visuals engineered to perform.','Book one service or combine sound, studio, equipment, lighting, and LED video into a complete technical-production package.')}<div class="service-grid">${siteData.services.map((s,i)=>`<article class="service-card reveal is-visible"><div class="service-card__top"><div class="icon-tile">${icon(s.icon)}</div><span class="service-number">0${i+1}</span></div><h3>${s.title}</h3><p>${s.description}</p><div class="tag-row">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="service-card__line"></div></article>`).join('')}</div></div></section>
+<section class="section section--dark overflow-hidden" id="capabilities"><div class="page-width">${heading('Built for every production environment','From studio sessions to full-scale live production.','Flexible systems, professional gear, and technical support tailored to the space, audience, content, and production goals.')}<div class="experience-grid">${siteData.capabilities.map((e,i)=>`<article class="experience-card ${e.className} reveal is-visible"><div class="experience-card__visual"><span class="ring ring--1"></span><span class="ring ring--2"></span><span class="ring ring--3"></span><span class="experience-wave">${bars(24,i)}</span><strong>${String(i+1).padStart(2,'0')}</strong></div><div class="experience-card__copy"><span>${e.eyebrow}</span><h3>${e.title}</h3><p>${e.copy}</p></div></article>`).join('')}</div></div></section>
+<section class="section section--cream" id="pricing"><div class="page-width">${heading('Flexible production packages','Start with the right foundation. Build from there.','Every quote is based on the venue, timeline, guest count, equipment, travel, event format, and production complexity.','center')}<div class="pricing-grid">${siteData.packages.map(p=>`<article class="price-card reveal is-visible ${p.featured?'price-card--featured':''}">${p.featured?'<div class="popular-label">Most requested</div>':''}<span class="price-kicker">${p.kicker}</span><h3>${p.name}</h3><div class="price">${p.price}</div><p>${p.description}</p><ul>${p.features.map(f=>`<li>${icon('check',17)}${f}</li>`).join('')}</ul><a class="button ${p.featured?'button--gold':'button--dark'}" href="#contact">Request this package ${icon('arrow',17)}</a></article>`).join('')}</div><p class="pricing-note reveal is-visible">Need multiple audio zones, live musicians, an LED wall, specialty lighting, studio support, delivery, or an on-site engineer? Those details belong in a custom production quote.</p></div></section>
+<section class="section section--dark process-section"><div class="page-width">${heading('Simple process. Serious preparation.','From technical brief to final soundcheck.')}<div class="process-grid">${siteData.process.map(s=>`<article class="process-card reveal is-visible"><div class="process-card__number">${s.number}</div><h3>${s.title}</h3><p>${s.copy}</p></article>`).join('')}</div></div></section>
+<section class="section section--light" id="about"><div class="page-width about-grid"><div class="about-visual reveal is-visible"><div class="about-disc"><img src="${siteData.brand.logo}" alt="IPSY Productions"></div><div class="about-spectrum">${Array.from({length:36},(_,i)=>`<i style="--h:${18+((i*29)%78)}%"></i>`).join('')}</div><div class="about-stamp">Engineered<br>to perform</div></div><div class="about-copy">${heading(siteData.about.eyebrow,siteData.about.heading)}${siteData.about.paragraphs.map(p=>`<p class="reveal is-visible">${p}</p>`).join('')}<div class="value-row reveal is-visible">${siteData.about.values.map(v=>`<span>${v}</span>`).join('')}</div><a class="text-link reveal is-visible" href="#contact">Discuss your production ${icon('arrow',17)}</a></div></div></section>
+<section class="section section--ink testimonial-section"><div class="page-width testimonial-shell reveal is-visible"><div class="quote-mark">“</div><div class="testimonial-copy"><p>“The sound was clear, the equipment looked professional, and the entire setup ran smoothly from load-in through teardown.”</p><div><strong>Sample Client</strong><span>Live Sound Production</span></div></div><div class="testimonial-controls"><button class="active"></button><button></button><button></button></div></div></section>
+<section class="section section--light" id="faq"><div class="page-width faq-grid">${heading('Production questions, answered','What to know before you book.','Clear answers about rentals, studio sessions, live audio, lighting, LED walls, travel, and technical support.')}<div class="accordion reveal is-visible">${siteData.faqs.slice(0,4).map((f,i)=>`<div class="accordion-item ${i===0?'accordion-item--open':''}"><button><span>${f.question}</span>${icon('wave')}</button><div class="accordion-answer"><p>${f.answer}</p></div></div>`).join('')}</div></div></section>
+<section class="section contact-section" id="contact"><div class="contact-glow"></div><div class="page-width contact-grid"><div class="contact-copy"><div class="eyebrow eyebrow--light reveal is-visible"><span></span>Let’s build the system</div><h2 class="reveal is-visible">Your space.<br>Your production.<br><em>Your impact.</em></h2><p class="reveal is-visible">Send the technical basics and start a conversation about the right sound, lighting, studio, rental, or LED solution.</p><div class="contact-details reveal is-visible"><a>${icon('mail')}<span><small>Email</small>${siteData.contact.email}</span></a><a>${icon('phone')}<span><small>Phone</small>${siteData.contact.phone}</span></a><div>${icon('location')}<span><small>Service area</small>${siteData.contact.serviceArea}</span></div></div></div><form class="inquiry-form reveal is-visible"><div class="form-heading"><div><span>Production inquiry</span><h3>Tell us what the project needs.</h3></div><span class="form-step">01 / 01</span></div><div class="form-row"><label>Your name<input placeholder="Name"></label><label>Email<input placeholder="you@email.com"></label></div><div class="form-row form-row--three"><label>Service needed<select><option>Live Sound Engineering</option><option>Audio Equipment Rental</option><option>Studio Time</option><option>Lighting Production</option><option>LED Wall Rental</option></select></label><label>Production date<input type="date"></label><label>Audience / project size<input placeholder="Guests, channels, hours, or scope"></label></div><label>Venue, studio, or city<input placeholder="Venue, studio, city, or delivery address"></label><label>Technical details<textarea rows="5" placeholder="Room size, inputs, performers, rental list, studio goals, LED wall dimensions, lighting needs..."></textarea></label><div class="form-actions"><button class="button button--gold" type="button">Open quote request ${icon('arrow',17)}</button></div></form></div></section>
+</main>
+<footer class="footer"><div class="page-width footer-top"><a class="footer-brand"><img src="${siteData.brand.logo}" alt="IPSY Productions"><span><strong>${siteData.brand.name}</strong><small>${siteData.brand.tagline}</small></span></a><div class="footer-links">${siteData.navigation.map(n=>`<a>${n.label}</a>`).join('')}</div><div class="footer-social"><a>IG</a><a>TK</a></div></div><div class="page-width footer-bottom"><span>© 2026 ${siteData.brand.name}. All rights reserved.</span><span>Engineered for clear sound, strong visuals, and reliable production.</span></div></footer>`;
+
+// Animated hero sound bars for the preview.
+const canvas=document.querySelector('.sound-canvas');
+const ctx=canvas.getContext('2d');
+function resize(){const r=canvas.getBoundingClientRect(); const d=Math.min(devicePixelRatio||1,2); canvas.width=r.width*d; canvas.height=r.height*d; ctx.setTransform(d,0,0,d,0,0)}
+function draw(t){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;ctx.clearRect(0,0,w,h);const count=Math.floor(w/18),gap=w/count,base=h*.55;for(let i=0;i<count;i++){const m=Math.abs(Math.sin(t*.0018+i*.42)+.5*Math.sin(t*.0012+i));const bh=8+m*52*(.45+.55*Math.sin(i/count*Math.PI));const g=ctx.createLinearGradient(0,base-bh,0,base+bh);g.addColorStop(0,'rgba(255,231,171,.42)');g.addColorStop(.5,'rgba(255,255,255,.48)');g.addColorStop(1,'rgba(210,158,65,.20)');ctx.fillStyle=g;ctx.fillRect(i*gap+gap/2,base-bh,Math.max(2,gap*.22),bh*2)}requestAnimationFrame(draw)}
+resize(); addEventListener('resize',resize); requestAnimationFrame(draw);
+</script>
+</body>
+</html>
