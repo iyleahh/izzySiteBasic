@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import { siteData } from './data/siteData.js';
 
 const Icon = ({ name, size = 24 }) => {
@@ -195,7 +197,7 @@ function Navigation() {
   const navigate = () => setOpen(false);
 
   return (
-    <header className={`nav-shell ${scrolled ? 'nav-shell--scrolled' : ''}`}>
+    <header className={`nav-shell ${scrolled ? 'nav-shell--scrolled' : ''} ${open ? 'nav-shell--open' : ''}`}>
       <a className="nav-brand" href="#home" aria-label="IPSY Productions home" onClick={navigate}>
         <img src={siteData.brand.logo} alt="IPSY Productions" />
         <span>
@@ -405,7 +407,11 @@ function Pricing() {
                   <li key={feature}><Icon name="check" size={17} />{feature}</li>
                 ))}
               </ul>
-              <a className={`button ${item.featured ? 'button--gold' : 'button--dark'}`} href="#contact">
+              <a
+                className={`button ${item.featured ? 'button--gold' : 'button--dark'}`}
+                href="#contact"
+                onClick={() => window.dispatchEvent(new CustomEvent('ipsy:select-service', { detail: item.name }))}
+              >
                 Request this package <Icon name="arrow" size={17} />
               </a>
             </article>
@@ -539,7 +545,7 @@ function Contact() {
     email: '',
     phone: '',
     contactMethod: 'Email',
-    serviceType: 'Live Sound Engineering',
+    serviceType: '',
     date: '',
     audience: '',
     location: '',
@@ -553,7 +559,7 @@ Name: ${form.name || '—'}
 Email: ${form.email || '—'}
 Phone: ${form.phone || '—'}
 Preferred contact: ${form.contactMethod}
-Service: ${form.serviceType}
+Service: ${form.serviceType || '—'}
 Date: ${form.date || '—'}
 Audience / project size: ${form.audience || '—'}
 Location: ${form.location || '—'}
@@ -567,9 +573,18 @@ ${form.details || '—'}`
     setForm((current) => ({ ...current, [name]: value }));
   };
 
+  useEffect(() => {
+    const selectService = (event) => {
+      setForm((current) => ({ ...current, serviceType: event.detail }));
+    };
+
+    window.addEventListener('ipsy:select-service', selectService);
+    return () => window.removeEventListener('ipsy:select-service', selectService);
+  }, []);
+
   const submit = (event) => {
     event.preventDefault();
-    const subject = encodeURIComponent(`${form.serviceType} inquiry — ${form.date || 'date TBD'}`);
+    const subject = encodeURIComponent(`${form.serviceType || 'Production'} inquiry — ${form.date || 'date TBD'}`);
     const body = encodeURIComponent(summary);
     window.location.href = `mailto:${siteData.contact.email}?subject=${subject}&body=${body}`;
   };
@@ -626,8 +641,10 @@ ${form.details || '—'}`
           <div className="form-row form-row--three">
             <label>
               Service needed
-              <select name="serviceType" value={form.serviceType} onChange={update}>
+              <select name="serviceType" value={form.serviceType} onChange={update} required>
+                <option value="" disabled>Select a package or service</option>
                 {siteData.serviceTypes.map((type) => <option key={type}>{type}</option>)}
+                {siteData.packages.map((item) => <option key={item.name}>{item.name}</option>)}
               </select>
             </label>
             <label>
@@ -672,8 +689,8 @@ function Footer() {
           {siteData.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         </div>
         <div className="footer-social">
-          <a href={siteData.contact.instagram} aria-label="Instagram">IG</a>
-          <a href={siteData.contact.tiktok} aria-label="TikTok">TK</a>
+          <a href={siteData.contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><FontAwesomeIcon icon={faInstagram} aria-hidden="true" /></a>
+          <a href={siteData.contact.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><FontAwesomeIcon icon={faYoutube} aria-hidden="true" /></a>
         </div>
       </div>
       <div className="page-width footer-bottom">

@@ -18,8 +18,8 @@ export const siteData = {
   contact: {
     email: 'ipsyproductions@gmail.com',
     phone: '(708) 691 - 6207',
-    instagram: '#',
-    tiktok: '#',
+    instagram: 'https://www.instagram.com/ipsy_productions/',
+    youtube: 'https://www.youtube.com/@IpsyProductions',
     serviceArea: 'Chicago, IL | Greater Chicagoland',
   },
 
@@ -45,13 +45,8 @@ export const siteData = {
   ],
 
   serviceTypes: [
-    'Live Sound Engineering',
-    'Audio Equipment Rental',
     'Studio Time',
-    'Lighting Production',
-    'LED Wall Rental',
-    'DJ / Playback Support',
-    'Custom Production Package',
+    'Mix & Mastering',
   ],
 
   stats: [
@@ -126,7 +121,7 @@ export const siteData = {
     },
     {
       eyebrow: 'From raw recording to polished audio.',
-      title: 'Audio Editing',
+      title: 'Mix & Mastering',
       copy: 'Turn raw recordings into clean, polished audio with professional editing, noise reduction, timing corrections, and level balancing.',
       className: 'experience--amber',
     },
@@ -242,7 +237,7 @@ export const siteData = {
       ],
     },
     {
-      name: 'LED Video Wall Upgrade',
+      name: 'LED Video Wall',
       price: '6\' × 13\' LED Wall — $2,000',
       description: 'Ideal for live camera feeds, band logos, sponsor graphics, wedding monograms, slideshows, and event visuals.',
       features: [
