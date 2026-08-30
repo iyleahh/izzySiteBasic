@@ -421,11 +421,11 @@ function Pricing() {
 
 function Process() {
   return (
-    <section className="section section--dark process-section">
+    <section className="section section--light process-section" id="services">
       <div className="page-width">
         <SectionHeading
-          eyebrow="Simple process. Serious preparation."
-          title="From technical brief to final soundcheck."
+          eyebrow="The IPSY production process"
+          title="We make it simple."
         />
         <div className="process-grid">
           {siteData.process.map((step) => (
@@ -443,19 +443,23 @@ function Process() {
 
 function About() {
   return (
-    <section className="section section--light" id="about">
+    <section className="section section--dark" id="about">
       <div className="page-width about-grid">
-        <div className="about-visual reveal">
+        <a
+          className="about-visual reveal"
+          href="https://www.instagram.com/ipsy_productions/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View IPSY Productions work on Instagram"
+        >
           <div className="about-disc">
             <img src={siteData.brand.logo} alt="IPSY Productions" />
           </div>
-          <div className="about-spectrum" aria-hidden="true">
-            {Array.from({ length: 36 }).map((_, index) => (
-              <i key={index} style={{ '--h': `${18 + ((index * 29) % 78)}%` }} />
-            ))}
+          <div className="about-instagram">
+            <span>View our work</span>
+            <strong>@ipsy_productions <Icon name="arrow" size={16} /></strong>
           </div>
-          <div className="about-stamp">Engineered<br />to perform</div>
-        </div>
+        </a>
         <div className="about-copy">
           <SectionHeading eyebrow={siteData.about.eyebrow} title={siteData.about.heading} />
           {siteData.about.paragraphs.map((paragraph) => <p className="reveal" key={paragraph}>{paragraph}</p>)}
@@ -530,10 +534,11 @@ function FAQ() {
 }
 
 function Contact() {
-  const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({
     name: '',
     email: '',
+    phone: '',
+    contactMethod: 'Email',
     serviceType: 'Live Sound Engineering',
     date: '',
     audience: '',
@@ -546,6 +551,8 @@ function Contact() {
 
 Name: ${form.name || '—'}
 Email: ${form.email || '—'}
+Phone: ${form.phone || '—'}
+Preferred contact: ${form.contactMethod}
 Service: ${form.serviceType}
 Date: ${form.date || '—'}
 Audience / project size: ${form.audience || '—'}
@@ -567,16 +574,6 @@ ${form.details || '—'}`
     window.location.href = `mailto:${siteData.contact.email}?subject=${subject}&body=${body}`;
   };
 
-  const copySummary = async () => {
-    try {
-      await navigator.clipboard.writeText(summary);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   return (
     <section className="section contact-section" id="contact">
       <div className="contact-glow" aria-hidden="true" />
@@ -596,9 +593,8 @@ ${form.details || '—'}`
           <div className="form-heading">
             <div>
               <span>Production inquiry</span>
-              <h3>Tell us what the project needs.</h3>
+              <h3>How can we help?</h3>
             </div>
-            <span className="form-step">01 / 01</span>
           </div>
 
           <div className="form-row">
@@ -609,6 +605,21 @@ ${form.details || '—'}`
             <label>
               Email
               <input name="email" type="email" value={form.email} onChange={update} placeholder="you@email.com" required />
+            </label>
+          </div>
+
+          <div className="form-row">
+            <label>
+              Phone number
+              <input name="phone" type="tel" value={form.phone} onChange={update} placeholder="(000) 000-0000" required />
+            </label>
+            <label>
+              Preferred contact method
+              <select name="contactMethod" value={form.contactMethod} onChange={update}>
+                <option>Email</option>
+                <option>Phone call</option>
+                <option>Text message</option>
+              </select>
             </label>
           </div>
 
@@ -624,8 +635,8 @@ ${form.details || '—'}`
               <input name="date" type="date" value={form.date} onChange={update} />
             </label>
             <label>
-              Audience / project size
-              <input name="audience" value={form.audience} onChange={update} placeholder="Guests, channels, hours, or scope" />
+              Audience size
+              <input name="audience" type="number" min="1" step="1" value={form.audience} onChange={update} placeholder="Guests" />
             </label>
           </div>
 
@@ -640,10 +651,7 @@ ${form.details || '—'}`
           </label>
 
           <div className="form-actions">
-            <button className="button button--gold" type="submit">Open quote request <Icon name="arrow" size={17} /></button>
-            <button className="button button--ghost-dark" type="button" onClick={copySummary}>
-              <Icon name="copy" size={17} /> {copied ? 'Copied' : 'Copy summary'}
-            </button>
+            <button className="button button--gold" type="submit">Send Quote Request <Icon name="arrow" size={17} /></button>
           </div>
           <p className="form-note">This demo opens your email app. Replace it with Formspree, Netlify Forms, HubSpot, or your own API when publishing.</p>
         </form>
@@ -710,12 +718,10 @@ function App() {
       <main>
         <Hero />
         <Stats />
-        <Services />
+        <Process />
         <Capabilities />
         <Pricing />
-        <Process />
         <About />
-        <Testimonials />
         <FAQ />
         <Contact />
       </main>

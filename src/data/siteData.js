@@ -16,11 +16,11 @@ export const siteData = {
 
   // Replace these placeholders before publishing.
   contact: {
-    email: 'bookings@yourdomain.com',
-    phone: '(000) 000-0000',
+    email: 'ipsyproductions@gmail.com',
+    phone: '(708) 691 - 6207',
     instagram: '#',
     tiktok: '#',
-    serviceArea: 'Available for local productions and destination events',
+    serviceArea: 'Chicago, IL | Greater Chicagoland',
   },
 
   navigation: [
@@ -55,9 +55,9 @@ export const siteData = {
   ],
 
   stats: [
-    { value: '6', label: 'core production services' },
-    { value: 'All', label: 'event styles supported' },
-    { value: '1', label: 'technical production partner' },
+    { value: '10+ Years', label: 'industry experience' },
+    { value: 'Pro-Grade', label: 'equipment' },
+    { value: '200+', label: 'events produced' },
   ],
 
   services: [
@@ -125,8 +125,14 @@ export const siteData = {
       className: 'experience--violet',
     },
     {
+      eyebrow: 'From raw recording to polished audio.',
+      title: 'Audio Editing',
+      copy: 'Turn raw recordings into clean, polished audio with professional editing, noise reduction, timing corrections, and level balancing.',
+      className: 'experience--amber',
+    },
+    {
       eyebrow: 'Visuals built to command attention.',
-      title: 'LED Wall & Video',
+      title: 'LED Wall',
       copy: 'Display live feeds, presentations, custom motion graphics, sponsor content, and event visuals on a bright modular LED wall.',
       className: 'experience--red',
     },
@@ -136,18 +142,11 @@ export const siteData = {
       copy: 'Create polished stage looks, dramatic entrances, ambient color, dance-floor energy, and consistent lighting scenes throughout the production.',
       className: 'experience--blue',
     },
-    {
-      eyebrow: 'Built for every culture and format.',
-      title: 'Multicultural Events',
-      copy: 'Technical production for Indian, Mexican, Arab, country, quinceañera, wedding, corporate, and private events without treating any celebration as one-size-fits-all.',
-      className: 'experience--amber',
-    },
   ],
 
   packages: [
     {
       name: 'Silver Package',
-      kicker: 'Sweet 16s, small weddings, private events, and intimate receptions',
       price: 'Starting at $2,200',
       description: 'Recommended coverage: up to 150–250 guests.',
       features: [
@@ -164,7 +163,6 @@ export const siteData = {
     },
     {
       name: 'Gold Package',
-      kicker: 'Quinceañeras, weddings, medium receptions, and banquet halls',
       price: 'Starting at $3,500',
       featured: true,
       description: 'Recommended coverage: 300–450 guests.',
@@ -185,7 +183,6 @@ export const siteData = {
     },
     {
       name: 'Platinum Package',
-      kicker: 'Luxury weddings, large quinceañeras, upscale receptions, and ballroom events',
       price: 'Starting at $5,000',
       description: 'Recommended coverage: 500–800 guests.',
       features: [
@@ -208,7 +205,6 @@ export const siteData = {
     },
     {
       name: 'Festival Production Package',
-      kicker: 'Outdoor festivals, concerts, cultural events, community events, and large productions',
       price: 'Starting at $7,000+',
       description: 'Recommended coverage: 500–1,000 attendees, depending on venue layout, outdoor conditions, stage placement, and event requirements.',
       features: [
@@ -233,7 +229,6 @@ export const siteData = {
     },
     {
       name: 'Mobile Stage Trailer',
-      kicker: 'Optional production add-on',
       price: 'Starting at $2,500+',
       description: 'A mobile stage solution with delivery and complete setup support.',
       features: [
@@ -248,7 +243,6 @@ export const siteData = {
     },
     {
       name: 'LED Video Wall Upgrade',
-      kicker: 'Weddings, quinceañeras, festivals, concerts, and corporate events',
       price: '6\' × 13\' LED Wall — $2,000',
       description: 'Ideal for live camera feeds, band logos, sponsor graphics, wedding monograms, slideshows, and event visuals.',
       features: [
@@ -268,18 +262,18 @@ export const siteData = {
   process: [
     {
       number: '01',
-      title: 'Share the technical brief',
-      copy: 'Tell us the venue, date, audience size, services needed, performers, input requirements, studio goals, and visual-production needs.',
+      title: 'Share the details',
+      copy: 'Tell us your event date, venue, guest count, schedule, performers, and the production services you need.',
     },
     {
       number: '02',
-      title: 'Receive a system plan',
-      copy: 'We define the equipment, staffing, power, signal flow, room coverage, LED configuration, schedule, and rental logistics.',
+      title: 'Receive a plan and quote',
+      copy: 'We create a clear production plan and quote tailored to your event.',
     },
     {
       number: '03',
-      title: 'Deploy, test, and operate',
-      copy: 'The system is delivered, installed, tested, tuned, and operated according to the agreed production plan.',
+      title: 'Celebrate stress-free',
+      copy: 'We handle the production details so you can focus on what matters most.',
     },
   ],
 
@@ -329,11 +323,6 @@ export const siteData = {
       question: 'Do you provide sound for cultural and multilingual events?',
       answer:
         'Yes. IPSY Productions supports weddings, quinceañeras, Indian, Mexican, Arab, country, corporate, and private events. The technical plan is built around the venue, program, performers, and audience—not a preset event template.',
-    },
-    {
-      question: 'What do you need to quote an LED wall?',
-      answer:
-        'The most useful details are the desired screen size, indoor or outdoor location, viewing distance, content format, access and load-in path, power availability, event hours, and whether live video or camera feeds are required.',
     },
     {
       question: 'How far in advance should I reserve equipment or production services?',
