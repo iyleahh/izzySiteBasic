@@ -387,15 +387,15 @@ function Pricing() {
     <section className="section section--cream" id="pricing">
       <div className="page-width">
         <SectionHeading
-          eyebrow="Flexible production packages"
+          eyebrow="Professional production packages"
           title="Start with the right foundation. Build from there."
-          copy="Every quote is based on the venue, timeline, guest count, equipment, travel, event format, and production complexity."
+          copy="Choose a package based on your event type and recommended guest coverage, then customize it with staging, video, or additional production services."
           align="center"
         />
         <div className="pricing-grid">
           {siteData.packages.map((item) => (
             <article className={`price-card reveal ${item.featured ? 'price-card--featured' : ''}`} key={item.name}>
-              {item.featured && <div className="popular-label">Most requested</div>}
+              {item.featured && <div className="popular-label">Most popular package</div>}
               <span className="price-kicker">{item.kicker}</span>
               <h3>{item.name}</h3>
               <div className="price">{item.price}</div>
@@ -412,7 +412,7 @@ function Pricing() {
           ))}
         </div>
         <p className="pricing-note reveal">
-          Need multiple audio zones, live musicians, an LED wall, specialty lighting, studio support, delivery, or an on-site engineer? Those details belong in a custom production quote.
+          Starting prices and recommended coverage may vary based on venue layout, access, outdoor conditions, stage placement, event duration, travel, and production requirements.
         </p>
       </div>
     </section>
